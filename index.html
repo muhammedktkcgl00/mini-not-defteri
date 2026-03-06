@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notlar (JS + Tailwind)</title>
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Kendi küçük ek CSS'imiz -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <!-- Ana container -->
+    <main class="mx-auto w-full max-w-3xl px-4 py-8">
+      <!-- Başlık -->
+      <header class="mb-6">
+        <h1 class="text-2xl font-extrabold">Not Defteri</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          JS pratik: localStorage, filtre, event delegation, pinleme
+        </p>
+      </header>
+
+      <!-- Form kartı -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <form id="noteForm" class="grid gap-3">
+          <!-- Başlık -->
+          <div>
+            <label class="text-sm font-semibold">Başlık</label>
+            <input
+              id="titleInput"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-300"
+              placeholder="Örn: Bugün yapılacaklar"
+              maxlength="60"
+            />
+          </div>
+
+          <!-- İçerik -->
+          <div>
+            <label class="text-sm font-semibold">Not</label>
+            <textarea
+              id="bodyInput"
+              class="mt-1 min-h-[100px] w-full resize-y rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-300"
+              placeholder="Notunu yaz..."
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <!-- Alt satır: tag + pin + buton -->
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div>
+                <label class="text-sm font-semibold">Etiket</label>
+                <select
+                  id="tagSelect"
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-300 sm:w-[180px]"
+                >
+                  <option value="genel">Genel</option>
+                  <option value="is">İş</option>
+                  <option value="okul">Okul</option>
+                  <option value="fikir">Fikir</option>
+                  <option value="alisveris">Alışveriş</option>
+                </select>
+              </div>
+
+              <label class="mt-2 inline-flex items-center gap-2 text-sm sm:mt-6">
+                <input id="pinCheck" type="checkbox" class="h-4 w-4" />
+                <span class="font-semibold">Pinle</span>
+                <span class="text-slate-500">(üste sabitle)</span>
+              </label>
+            </div>
+
+            <button
+              class="rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-800 active:scale-[0.99]"
+              type="submit"
+            >
+              Not Ekle
+            </button>
+          </div>
+
+          <p id="formInfo" class="text-sm text-slate-600"></p>
+        </form>
+      </section>
+
+      <!-- Araçlar: arama + filtre -->
+      <section class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <label class="text-sm font-semibold">Ara</label>
+          <input
+            id="searchInput"
+            class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-300"
+            placeholder="Başlık / not içinde ara..."
+          />
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <label class="text-sm font-semibold">Etikete göre filtre</label>
+          <select
+            id="filterSelect"
+            class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-300"
+          >
+            <option value="hepsi">Hepsi</option>
+            <option value="genel">Genel</option>
+            <option value="is">İş</option>
+            <option value="okul">Okul</option>
+            <option value="fikir">Fikir</option>
+            <option value="alisveris">Alışveriş</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Liste -->
+      <section class="mt-5">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Notlar</h2>
+          <button
+            id="clearAllBtn"
+            class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold hover:bg-slate-50"
+            type="button"
+          >
+            Hepsini Sil
+          </button>
+        </div>
+
+        <ul id="list" class="grid gap-3"></ul>
+
+        <p id="listInfo" class="mt-3 text-sm text-slate-600"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

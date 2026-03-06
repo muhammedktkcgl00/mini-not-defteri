@@ -1,0 +1,17 @@
+/* 
+  Tailwind çoğu işi hallediyor.
+  Bu dosyada sadece küçük iyileştirmeler yapıyoruz.
+*/
+
+/* Uzun notlarda scrollbar daha temiz görünsün (destekleyen tarayıcılar) */
+textarea {
+  scrollbar-width: thin; /* Firefox */
+}
+
+/* Liste elemanı hover'da hafif animasyon hissi */
+.note-card {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.note-card:hover {
+  transform: translateY(-1px);
+}
